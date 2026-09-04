@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday List</title>
+<meta name="description" content="A birthday wish list. Nothing here is ahead of anything else.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050505;
+    --fg: #d5d5d5;
+    --muted: #9a9a9a;
+    --faint: #808080;
+    --rule: #1c1c1c;
+    --rule-hover: #3a3a3a;
+    --hover-bg: #0d0d0d;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Archivo", ui-sans-serif, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 60px) 6rem;
+  }
+
+  a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  a:hover { color: var(--fg); border-bottom-color: var(--rule-hover); }
+
+  a:focus-visible {
+    outline: 2px solid #d5d5d5;
+    outline-offset: 3px;
+    color: var(--fg);
+  }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    padding: 12vh 0 10vh;
+  }
+
+  h1 {
+    margin: 0;
+    font-weight: 900;
+    font-size: min(14.7vw, 220px);
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    color: var(--fg);
+    text-wrap: balance;
+  }
+
+  /* ---------- group headers ---------- */
+
+  .group { margin-top: 5.5rem; }
+
+  .group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 2rem;
+  }
+
+  .group-head h2 {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+
+  .group-head .count {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--faint);
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- groups 1 + 2: asymmetric grid ---------- */
+
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 2rem;
+    row-gap: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .grid > li {
+    border-top: 1px solid var(--rule);
+    padding: 1.5rem 0 1.8rem;
+    transition: background-color 140ms linear;
+  }
+  .grid > li:hover { background: var(--hover-bg); }
+
+  .span-7 { grid-column: span 7; }
+  .span-5 { grid-column: span 5; }
+  .span-4 { grid-column: span 4; }
+  .span-8 { grid-column: span 8; }
+  .span-6 { grid-column: span 6; }
+
+  .name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--fg);
+    margin: 0 0 0.4rem;
+  }
+
+  .desc {
+    margin: 0 0 0.9rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    max-width: 46ch;
+  }
+
+  .links {
+    font-size: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.1rem;
+  }
+
+  .nolink {
+    font-size: 0.8rem;
+    color: var(--faint);
+    border-bottom: 1px dashed var(--rule-hover);
+    display: inline-block;
+    padding-bottom: 2px;
+  }
+
+  /* ---------- group 3: dense list ---------- */
+
+  .dense {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .dense > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 2rem;
+    padding: 0.85rem 0 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    transition: background-color 140ms linear;
+  }
+  .dense > li:hover { background: var(--hover-bg); }
+
+  .dense .name {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .dense .desc {
+    margin: 0.15rem 0 0;
+    font-size: 0.8rem;
+  }
+
+  .dense .links { margin-top: 0.3rem; font-size: 0.75rem; }
+
+  .price {
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .price.tbd { color: var(--faint); }
+
+  .subtotal { padding: 1.1rem 0 0; }
+
+  .subtotal dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+    align-items: baseline;
+    margin: 0;
+  }
+
+  .subtotal dt {
+    margin: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .subtotal dd {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .subtotal-note {
+    margin: 0.5rem 0 0;
+    font-size: 0.75rem;
+    color: var(--faint);
+  }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    margin-top: 6rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.78rem;
+    color: var(--faint);
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- responsive ---------- */
+
+  @media (max-width: 900px) {
+    .span-7, .span-5, .span-4, .span-8, .span-6 { grid-column: span 12; }
+  }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 6vw 4rem; }
+    .hero { padding: 8vh 0 7vh; }
+    h1 {
+      font-size: 22vw;
+      line-height: 0.88;
+    }
+    .group { margin-top: 4rem; }
+    .dense > li { column-gap: 1.25rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>Birthday List.</h1>
+  </header>
+
+  <main>
+
+    <!-- ============ THE LIST ============ -->
+    <section class="group" aria-labelledby="g-list">
+      <div class="group-head">
+        <h2 id="g-list">The List</h2>
+        <span class="count">4 items</span>
+      </div>
+
+      <ul class="grid">
+        <li class="span-7">
+          <h3 class="name">Redo Room</h3>
+          <p class="desc">Moving furniture, better lighting, decor that goes together.</p>
+          <span class="nolink">No link &mdash; it isn't one thing to buy</span>
+        </li>
+
+        <li class="span-5">
+          <h3 class="name">Phone Trade-In + iPad</h3>
+          <p class="desc">Trade the old phone in, put the credit toward an iPad. Trade-in runs $45&ndash;$690.</p>
+          <p class="links">
+            <a href="https://www.apple.com/shop/trade-in" target="_blank" rel="noopener noreferrer">apple.com/shop/trade-in</a>
+            <a href="https://www.apple.com/ipad" target="_blank" rel="noopener noreferrer">apple.com/ipad</a>
+          </p>
+        </li>
+
+        <li class="span-4">
+          <h3 class="name">Clothes</h3>
+          <p class="desc">Peter Millar. Polos, quarter zips, outerwear. Navy or black.</p>
+          <p class="links">
+            <a href="https://www.petermillar.com" target="_blank" rel="noopener noreferrer">petermillar.com</a>
+          </p>
+        </li>
+
+        <li class="span-8">
+          <h3 class="name">Life Time Membership</h3>
+          <p class="desc">Weights, cardio, pool, courts, sauna. Opens early, closes late.</p>
+          <p class="links">
+            <a href="https://www.lifetime.life" target="_blank" rel="noopener noreferrer">lifetime.life</a>
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ ELECTRONICS ============ -->
+    <section class="group" aria-labelledby="g-elec">
+      <div class="group-head">
+        <h2 id="g-elec">Electronics</h2>
+        <span class="count">3 items</span>
+      </div>
+
+      <ul class="grid">
+        <li class="span-5">
+          <h3 class="name">Sony WH-1000XM5, black</h3>
+          <p class="desc">Best noise canceling you can get. Around 30 hours of battery, folds into a case.</p>
+          <p class="links">
+            <a href="https://electronics.sony.com" target="_blank" rel="noopener noreferrer">electronics.sony.com</a>
+          </p>
+        </li>
+
+        <li class="span-7">
+          <h3 class="name">Sony Alpha 9 III, black</h3>
+          <p class="desc">First full-frame global shutter. 120fps with no distortion, 4K 120 video. Model ILCE9M3B.</p>
+          <p class="links">
+            <a href="https://www.bestbuy.com" target="_blank" rel="noopener noreferrer">bestbuy.com</a>
+          </p>
+        </li>
+
+        <li class="span-6">
+          <h3 class="name">Anker portable charger</h3>
+          <p class="desc">Nano 45W 10,000mAh ($49.99), or the MagGo 10,000mAh Qi2 if it needs to snap onto the phone.</p>
+          <p class="links">
+            <a href="https://www.anker.com" target="_blank" rel="noopener noreferrer">anker.com</a>
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ DETAILING ============ -->
+    <section class="group" aria-labelledby="g-detail">
+      <div class="group-head">
+        <h2 id="g-detail">Detailing</h2>
+        <span class="count">11 items</span>
+      </div>
+
+      <ul class="dense">
+        <li>
+          <div>
+            <h3 class="name">Electric pressure washer</h3>
+            <p class="desc">Comes with 5 nozzle tips.</p>
+            <p class="links"><a href="https://www.amazon.com/s?k=electric+pressure+washer+5+nozzle+tips" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
+          </div>
+          <span class="price">$179.00</span>
+        </li>
+
+        <li>
+          <div>
+            <h3 class="name">McKillans swivel gun</h3>
+            <p class="desc">Swivel connection so the hose stops kinking.</p>
+            <p class="links"><a href="https://www.amazon.com/s?k=McKillans+swivel+pressure+washer+gun" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
+          </div>
+          <span class="price">$59.88</span>
+        </li>
+
+        <li>
+          <div>
+            <h3 class="name">McKillans 50ft steel-braided hose</h3>
+            <p class="desc">Rated to 3300 PSI.</p>
+            <p class="links"><a href="https://www.amazon.com/s?k=McKillans+50ft+steel+braided+pressure+washer+hose+3300+PSI" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
+          </div>
+          <span class="price">$89.97</span>
+        </li>
+
+        <li>
+          <div>
+            <h3 class="name">Coiled hose</h3>
+            <p class="desc">Quick connect fittings.</p>
+            <p class="links"><a href="https://www.amazon.com/s?k=coiled+pressure+washer+hose+quick+connect" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
+          </div>
+          <span class="price">$18.99</span>
+        </li>
+
+        <li>
+          <div>
+            <h3 class="name">Folding wagon</h3>
+            <p class="desc">230L, holds 330 lbs. Hauls everything out to the car at once.</p>
+            <p class="links"><a href="https://www.amazon.com/s?k=folding+wagon+230L+330+lbs" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
+          </div>
+          <span class="price">$79.99</span>
+        </li>
+
+        <li>
+          <div>
+            <h3 class="name">Microfiber drying towels</h3>
+            <p class="desc">2-pack.</p>
+            <p class="links"><a href="https://www.amazon.com/s?k=microfiber+drying+towel+2+pack+car" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
+          </div>
+          <span class="price">$32.95</span>
+        </li>
+
+        <li>
+          <div>
+            <h3 class="name">Detailing brush kit</h3>
+            <p class="desc">5 brushes, 2 pads, and a bag.</p>
+            <p class="links"><a href="https://www.amazon.com/s?k=car+detailing+brush+kit+5+brushes+2+pads+bag" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
+          </div>
+          <span class="price">$17.99</span>
+        </li>
+
+        <li>
+          <div>
+            <h3 class="name">Adam's Graphene Tire Dressing</h3>
+            <p class="desc">Satin finish, doesn't sling.</p>
+            <p class="links"><a href="https://www.amazon.com/s?k=Adams+Graphene+Tire+Dressing" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
+          </div>
+          <span class="price">$16.99</span>
+        </li>
+
+        <li>
+          <div>
+            <h3 class="name">P&amp;S Carpet Bomber</h3>
+            <p class="desc">Carpet and upholstery cleaner, 1 gallon.</p>
+            <p class="links"><a href="https://www.amazon.com/s?k=P%26S+Carpet+Bomber+gallon" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
+          </div>
+          <span class="price">$31.99</span>
+        </li>
+
+        <li>
+          <div>
+            <h3 class="name">P&amp;S Bead Maker</h3>
+            <p class="desc">Paint protectant, 1 gallon.</p>
+            <p class="links"><a href="https://www.amazon.com/s?k=P%26S+Bead+Maker+paint+protectant+gallon" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
+          </div>
+          <span class="price tbd">Price TBD</span>
+        </li>
+
+        <li>
+          <div>
+            <h3 class="name">Koch Chemie Green Star</h3>
+            <p class="desc">All-purpose cleaner, 1 liter.</p>
+            <p class="links"><a href="https://www.amazon.com/s?k=Koch+Chemie+Green+Star+1L" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
+          </div>
+          <span class="price">$24.99</span>
+        </li>
+      </ul>
+
+      <div class="subtotal">
+        <dl>
+          <dt>Detailing subtotal</dt>
+          <dd>$552.74</dd>
+        </dl>
+        <p class="subtotal-note">Ten of eleven items. Bead Maker is not counted &mdash; price still TBD.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Nothing here is ahead of anything else.</p>
+  </footer>
+
+</div>
+</body>
+</html>
