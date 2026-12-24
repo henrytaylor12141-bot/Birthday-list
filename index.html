@@ -3,485 +3,398 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#44655A">
 <title>Birthday List</title>
 <meta name="description" content="A birthday wish list. Nothing here is ahead of anything else.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
 <style>
+  /* Palette 01, Sage, Sand & Rust. Each section is a sheet stacked over the last. */
   :root {
-    --bg: #050505;
-    --fg: #d5d5d5;
-    --muted: #9a9a9a;
-    --faint: #808080;
-    --rule: #1c1c1c;
-    --rule-hover: #3a3a3a;
-    --hover-bg: #0d0d0d;
+    --green: #44655A;
+    --sage: #64806A;
+    --sand: #D9BB95;
+    --rust: #C66518;
+    --espresso: #301406;
+    --umber: #3D3528;
+    --sand-light: #F3E3CC;
+    --ink: #220D03;
+    --pad: clamp(20px, 5vw, 80px);
+    --curve: clamp(36px, 7vw, 104px);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-
-  html { -webkit-text-size-adjust: 100%; }
-
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--umber); }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: "Archivo", ui-sans-serif, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 15px;
+    background: var(--green);
+    color: var(--ink);
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
     line-height: 1.5;
-    font-weight: 400;
     -webkit-font-smoothing: antialiased;
   }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  .nw { white-space: nowrap; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-  .wrap {
-    max-width: 1500px;
-    margin: 0 auto;
-    padding: 0 clamp(20px, 4vw, 60px) 6rem;
-  }
+  h1, h2, h3, .band { font-stretch: 125%; font-weight: 850; letter-spacing: -0.035em; text-wrap: balance; }
 
-  a {
-    color: var(--muted);
-    text-decoration: none;
-    border-bottom: 1px solid var(--rule);
-  }
-  a:hover { color: var(--fg); border-bottom-color: var(--rule-hover); }
-
-  a:focus-visible {
-    outline: 2px solid #d5d5d5;
-    outline-offset: 3px;
-    color: var(--fg);
-  }
-
-  /* ---------- hero ---------- */
+  /* ---------- hero: pinned, so the sheets slide up over it ---------- */
 
   .hero {
-    padding: 12vh 0 10vh;
-  }
-
-  h1 {
-    margin: 0;
-    font-weight: 900;
-    font-size: min(14.7vw, 220px);
-    line-height: 0.86;
-    letter-spacing: -0.045em;
-    color: var(--fg);
-    text-wrap: balance;
-  }
-
-  /* ---------- group headers ---------- */
-
-  .group { margin-top: 5.5rem; }
-
-  .group-head {
+    isolation: isolate;
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
     display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    overflow: hidden;
+    background: linear-gradient(var(--green) 45%, #395449);
+    color: var(--sand-light);
+  }
+  h1 {
+    padding: clamp(28px, 6vh, 72px) var(--pad) 0;
+    font-size: min(15vw, 27vh);
+    line-height: 0.86;
+    letter-spacing: -0.055em;
+  }
+
+  .stack { display: block; }
+  .band {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
     align-items: baseline;
     gap: 1rem;
-    padding-bottom: 0.85rem;
-    border-bottom: 1px solid var(--rule);
-    margin-bottom: 2rem;
+    padding: clamp(18px, 2.6vh, 28px) calc(var(--pad) + var(--curve) * 0.3) calc(var(--curve) + 8px);
+    border-radius: var(--curve) var(--curve) 0 0;
+    font-size: clamp(1.35rem, 3.2vw, 2.6rem);
+    line-height: 1.1;
+    box-shadow: 0 -14px 36px rgb(34 13 3 / 0.28);
+    transition: transform 260ms var(--ease);
+    animation: rise 900ms var(--ease) backwards;
   }
+  .band + .band { margin-top: calc(var(--curve) * -0.85); }
+  .band:focus-visible { transform: translateY(-10px); }
+  .band:active { transform: translateY(-4px); }
+  .band:focus-visible { outline-offset: -8px; }
+  .b1 { z-index: 1; background: var(--sand); color: var(--ink); }
+  .b2 { z-index: 2; background: var(--rust); color: var(--ink); animation-delay: 90ms; }
+  .b3 { z-index: 3; background: var(--espresso); color: var(--sand); animation-delay: 180ms; padding-bottom: clamp(24px, 4vh, 40px); }
+  .count { font-stretch: 100%; font-weight: 500; font-size: 1rem; letter-spacing: 0; white-space: nowrap; }
+  @keyframes rise { from { transform: translateY(70vh); } }
 
-  .group-head h2 {
-    margin: 0;
-    font-size: 0.72rem;
+  /* ---------- sheets ---------- */
+
+  .sheet {
+    position: relative;
+    padding: clamp(56px, 9vw, 128px) var(--pad) calc(var(--curve) + clamp(56px, 9vw, 128px));
+    border-radius: var(--curve) var(--curve) 0 0;
+    box-shadow: 0 -14px 36px rgb(34 13 3 / 0.28);
+  }
+  .sheet + .sheet, main + .sheet { margin-top: calc(var(--curve) * -1); }
+  h2 { font-size: clamp(2.5rem, 8.4vw, 8rem); line-height: 0.95; margin-bottom: clamp(40px, 6vw, 88px); }
+  h3 { font-size: clamp(1.4rem, 2.3vw, 2.1rem); line-height: 1.08; }
+  .item p { margin-top: 12px; max-width: 44ch; font-size: 1.0625rem; }
+  .art { display: block; width: 100%; height: auto; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
     font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--fg);
+    font-size: 0.9375rem;
+    transition: background-color 160ms linear, color 160ms linear, transform 160ms var(--ease);
   }
+  .btn:active { transform: scale(0.96); }
+  .nolink { font-size: 0.9375rem; font-weight: 500; }
 
-  .group-head .count {
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    color: var(--faint);
-    margin-left: auto;
-    font-variant-numeric: tabular-nums;
-  }
+  .four { background: var(--sand); }
+  .four .k { fill: var(--espresso); }
+  .four .g { fill: var(--green); }
+  .four .o { fill: var(--rust); }
+  .spread { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(56px, 8vw, 120px) clamp(24px, 4vw, 64px); }
+  .spread .item:nth-child(1) { grid-column: 1 / span 7; }
+  .spread .item:nth-child(2) { grid-column: 8 / span 5; align-self: end; }
+  .spread .item:nth-child(3) { grid-column: 1 / span 5; }
+  .spread .item:nth-child(4) { grid-column: 6 / span 7; align-self: end; }
+  .spread .item-text { margin-top: 24px; }
 
-  /* ---------- groups 1 + 2: asymmetric grid ---------- */
+  .elec { background: var(--rust); }
+  .elec .k { fill: var(--ink); }
+  .elec .ks { stroke: var(--ink); stroke-linecap: round; }
+  .elec .s { fill: var(--sand); }
+  .elec .g { fill: var(--green); }
+  .rail { display: grid; gap: clamp(48px, 6vw, 88px); }
+  .rail .item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 6vw, 96px); align-items: center; }
+  .rail .art { max-width: 440px; }
+  .rail h3 { font-size: clamp(1.6rem, 3.6vw, 3.4rem); }
 
-  .grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    column-gap: 2rem;
-    row-gap: 0;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .grid > li {
-    border-top: 1px solid var(--rule);
-    padding: 1.5rem 0 1.8rem;
-    transition: background-color 140ms linear;
-  }
-  .grid > li:hover { background: var(--hover-bg); }
-
-  .span-7 { grid-column: span 7; }
-  .span-5 { grid-column: span 5; }
-  .span-4 { grid-column: span 4; }
-  .span-8 { grid-column: span 8; }
-  .span-6 { grid-column: span 6; }
-
-  .name {
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: -0.005em;
-    color: var(--fg);
-    margin: 0 0 0.4rem;
-  }
-
-  .desc {
-    margin: 0 0 0.9rem;
-    color: var(--muted);
-    font-size: 0.85rem;
-    max-width: 46ch;
-  }
-
-  .links {
-    font-size: 0.8rem;
+  .detail { background: var(--espresso); color: var(--sand); }
+  .receipt { max-width: 1040px; margin-left: auto; }
+  .row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.1rem;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    min-height: 44px;
+    padding: 14px 20px;
+    margin: 0 -20px;
+    border-radius: 20px;
+    transition: background-color 160ms linear, color 160ms linear;
+  }
+  .row:focus-visible { background: var(--sand); color: var(--ink); }
+  .row:active { background: var(--sand-light); color: var(--ink); }
+  .row-name { display: block; font-weight: 700; font-size: 1.1875rem; line-height: 1.3; }
+  .row-desc { display: block; font-size: 0.9375rem; }
+  .price { font-stretch: 112%; font-weight: 700; font-size: 1.1875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .price.tbd { font-weight: 400; }
+  .subtotal { display: flex; flex-direction: column-reverse; margin-top: 48px; padding-top: 32px; border-top: 2px solid currentColor; }
+  .subtotal dd { font-stretch: 125%; font-weight: 850; font-size: clamp(2.75rem, 9vw, 7rem); line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+  .subtotal dt { margin-top: 12px; font-weight: 600; font-size: 1.1875rem; }
+  .note { margin-top: 4px; font-size: 0.9375rem; }
+
+  /* Hover styles only where there is a real pointer, so taps don't leave them stuck on. */
+  @media (hover: hover) {
+    .band:hover { transform: translateY(-10px); }
+    .btn:hover { background: var(--ink); color: var(--sand-light); }
+    footer .btn:hover { background: var(--sand); color: var(--ink); }
+    .row:hover { background: var(--sand); color: var(--ink); }
   }
 
-  .nolink {
-    font-size: 0.8rem;
-    color: var(--faint);
-    border-bottom: 1px dashed var(--rule-hover);
-    display: inline-block;
-    padding-bottom: 2px;
+  /* Corners ease into the edge where the browser supports it. */
+  @supports (corner-shape: squircle) {
+    .sheet, .band { corner-shape: squircle; }
   }
 
-  /* ---------- group 3: dense list ---------- */
+  footer.sheet { background: var(--umber); color: var(--sand); padding-block: clamp(40px, 6vw, 72px); font-size: 1.0625rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
 
-  .dense {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--rule);
+  /* Drawings drift into place with the scroll. They are never hidden, only offset. */
+  @supports (animation-timeline: view()) {
+    .art { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    @keyframes settle { from { transform: translateY(56px) rotate(-3deg); } }
   }
 
-  .dense > li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    column-gap: 2rem;
-    padding: 0.85rem 0 0.9rem;
-    border-bottom: 1px solid var(--rule);
-    transition: background-color 140ms linear;
-  }
-  .dense > li:hover { background: var(--hover-bg); }
-
-  .dense .name {
-    margin: 0;
-    font-size: 0.9rem;
-    font-weight: 500;
+  @media (max-width: 720px) {
+    h1 { font-size: 17.5vw; }
+    .spread .item:nth-child(n) { grid-column: 1 / -1; }
+    .spread .art { max-width: 340px; }
+    .rail .item { grid-template-columns: 1fr; }
+    .rail .art { max-width: 280px; }
+    .row { gap: 16px; }
   }
 
-  .dense .desc {
-    margin: 0.15rem 0 0;
-    font-size: 0.8rem;
-  }
-
-  .dense .links { margin-top: 0.3rem; font-size: 0.75rem; }
-
-  .price {
-    font-size: 0.85rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--fg);
-    text-align: right;
-    white-space: nowrap;
-  }
-  .price.tbd { color: var(--faint); }
-
-  .subtotal { padding: 1.1rem 0 0; }
-
-  .subtotal dl {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 2rem;
-    align-items: baseline;
-    margin: 0;
-  }
-
-  .subtotal dt {
-    margin: 0;
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .subtotal dd {
-    margin: 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .subtotal-note {
-    margin: 0.5rem 0 0;
-    font-size: 0.75rem;
-    color: var(--faint);
-  }
-
-  /* ---------- footer ---------- */
-
-  footer {
-    margin-top: 6rem;
-    padding-top: 1.2rem;
-    border-top: 1px solid var(--rule);
-    font-size: 0.78rem;
-    color: var(--faint);
-    letter-spacing: 0.02em;
-  }
-
-  footer p { margin: 0 0 0.35rem; }
-  footer p:last-child { margin-bottom: 0; }
-
-  /* ---------- responsive ---------- */
-
-  @media (max-width: 900px) {
-    .span-7, .span-5, .span-4, .span-8, .span-6 { grid-column: span 12; }
-  }
-
-  @media (max-width: 640px) {
-    .wrap { padding: 0 6vw 4rem; }
-    .hero { padding: 8vh 0 7vh; }
-    h1 {
-      font-size: 22vw;
-      line-height: 0.88;
-    }
-    .group { margin-top: 4rem; }
-    .dense > li { column-gap: 1.25rem; }
+  /* Short screens: let the hero scroll so every tab can be reached. */
+  @media (max-height: 560px) {
+    .hero { position: relative; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
   <header class="hero">
-    <h1>Birthday List.</h1>
+    <h1>Birthday<br>List.</h1>
+    <nav class="stack" aria-label="Sections">
+      <a class="band b1" href="#the-four"><span>The Four</span><span class="count">4 items</span></a>
+      <a class="band b2" href="#electronics"><span>Electronics</span><span class="count">4 items</span></a>
+      <a class="band b3" href="#detailing"><span>Detailing</span><span class="count">11 items</span></a>
+    </nav>
   </header>
 
   <main>
-
-    <!-- ============ THE FOUR ============ -->
-    <section class="group" aria-labelledby="g-four">
-      <div class="group-head">
-        <h2 id="g-four">The Four</h2>
-        <span class="count">4 items</span>
-      </div>
-
-      <ul class="grid">
-        <li class="span-7">
-          <h3 class="name">Redo room</h3>
-          <p class="desc">Moving furniture, better lighting, decor that goes together.</p>
-          <span class="nolink">No link &mdash; it isn't one thing to buy</span>
+    <section class="sheet four" id="the-four" aria-labelledby="g-four">
+      <h2 id="g-four">The Four</h2>
+      <ul class="spread">
+        <li class="item">
+          <svg class="art" viewBox="0 0 400 260" aria-hidden="true" focusable="false"><path class="k" d="M20 236h360v8H20z"/><rect class="g" x="150" y="150" width="200" height="66" rx="22"/><rect class="g" x="166" y="110" width="168" height="70" rx="22"/><rect class="k" x="138" y="156" width="34" height="66" rx="17"/><rect class="k" x="328" y="156" width="34" height="66" rx="17"/><path class="k" d="M160 220h12v18h-12zM328 220h12v18h-12z"/><path class="k" d="M74 88h8v148h-8z"/><rect class="k" x="50" y="230" width="56" height="8" rx="4"/><path class="o" d="M56 34h44l24 60H32z"/><path class="k" d="M206 20h88v66h-88z"/><path class="o" d="M214 28h72v50h-72z"/><path class="g" d="M214 78l28-30 18 18 10-9 16 21z"/></svg>
+          <div class="item-text">
+            <h3>Redo room</h3>
+            <p>Moving furniture, better lighting, decor that goes together.</p>
+            <div class="links"><span class="nolink">No link &mdash; it isn't one thing to buy</span></div>
+          </div>
         </li>
-
-        <li class="span-5">
-          <h3 class="name">Phone trade-in + iPad</h3>
-          <p class="desc">Trade the old phone in, put the credit toward an iPad. Trade-in runs $45&ndash;$690.</p>
-          <p class="links">
-            <a href="https://www.apple.com/shop/trade-in" target="_blank" rel="noopener noreferrer">apple.com/shop/trade-in</a>
-            <a href="https://www.apple.com/ipad" target="_blank" rel="noopener noreferrer">apple.com/ipad</a>
-          </p>
+        <li class="item">
+          <svg class="art" viewBox="0 0 400 260" aria-hidden="true" focusable="false"><rect class="k" x="136" y="14" width="184" height="232" rx="20"/><rect class="g" x="147" y="25" width="162" height="210" rx="10"/><circle class="o" cx="250" cy="92" r="34"/><path class="k" d="M147 190c40-44 76-40 104-14 20 18 40 14 58 0v49a10 10 0 0 1-10 10H157a10 10 0 0 1-10-10z"/><rect class="k" x="76" y="98" width="82" height="148" rx="17"/><rect class="o" x="84" y="106" width="66" height="132" rx="10"/><rect class="k" x="104" y="112" width="26" height="7" rx="3.5"/></svg>
+          <div class="item-text">
+            <h3>Phone trade-in + iPad</h3>
+            <p>Trade the old phone in, put the credit toward an iPad. Trade-in runs $45&ndash;$690.</p>
+            <div class="links"><a class="btn" href="https://www.apple.com/shop/trade-in" target="_blank" rel="noopener noreferrer">apple.com/shop/trade-in</a><a class="btn" href="https://www.apple.com/ipad" target="_blank" rel="noopener noreferrer">apple.com/ipad</a></div>
+          </div>
         </li>
-
-        <li class="span-4">
-          <h3 class="name">Clothes, Peter Millar</h3>
-          <p class="desc">Polos, quarter zips, outerwear. Color doesn't matter, just nothing too crazy.</p>
-          <p class="links">
-            <a href="https://www.petermillar.com" target="_blank" rel="noopener noreferrer">petermillar.com</a>
-          </p>
+        <li class="item">
+          <svg class="art" viewBox="0 0 400 260" aria-hidden="true" focusable="false"><path class="g" d="M150 24L70 58 34 128l50 24 20-30v124h192V122l20 30 50-24-36-70-80-34c-14 20-86 20-100 0z"/><path class="k" d="M150 24l-14 8 38 48 26-26 26 26 38-48-14-8c-14 20-86 20-100 0z"/><path class="k" d="M194 60h12v66h-12z"/><circle class="o" cx="200" cy="84" r="4"/><circle class="o" cx="200" cy="106" r="4"/><path class="o" d="M40 116l50 24-6 12-50-24zM360 116l-50 24 6 12 50-24z"/></svg>
+          <div class="item-text">
+            <h3>Clothes, Peter Millar</h3>
+            <p>Polos, quarter zips, outerwear. Color doesn't matter, just nothing too crazy.</p>
+            <div class="links"><a class="btn" href="https://www.petermillar.com" target="_blank" rel="noopener noreferrer">petermillar.com</a></div>
+          </div>
         </li>
-
-        <li class="span-8">
-          <h3 class="name">Life Time membership</h3>
-          <p class="desc">Weights, cardio, pool, courts, sauna. Opens early, closes late.</p>
-          <p class="links">
-            <a href="https://www.lifetime.life" target="_blank" rel="noopener noreferrer">lifetime.life</a>
-          </p>
+        <li class="item">
+          <svg class="art" viewBox="0 0 400 260" aria-hidden="true" focusable="false"><rect class="k" x="40" y="122" width="320" height="16" rx="8"/><rect class="g" x="96" y="52" width="38" height="156" rx="14"/><rect class="g" x="266" y="52" width="38" height="156" rx="14"/><rect class="o" x="64" y="82" width="30" height="96" rx="12"/><rect class="o" x="306" y="82" width="30" height="96" rx="12"/><path class="k" d="M20 236h360v8H20z"/></svg>
+          <div class="item-text">
+            <h3>Life Time membership</h3>
+            <p>Weights, cardio, pool, courts, sauna. Opens early, closes late.</p>
+            <div class="links"><a class="btn" href="https://www.lifetime.life" target="_blank" rel="noopener noreferrer">lifetime.life</a></div>
+          </div>
         </li>
       </ul>
     </section>
 
-    <!-- ============ ELECTRONICS ============ -->
-    <section class="group" aria-labelledby="g-elec">
-      <div class="group-head">
-        <h2 id="g-elec">Electronics</h2>
-        <span class="count">4 items</span>
-      </div>
-
-      <ul class="grid">
-        <li class="span-5">
-          <h3 class="name">Sony WH-1000XM5, black</h3>
-          <p class="desc">Best noise canceling you can get. Around 30 hours of battery, folds into a case.</p>
-          <p class="links">
-            <a href="https://electronics.sony.com" target="_blank" rel="noopener noreferrer">electronics.sony.com</a>
-          </p>
+    <section class="sheet elec" id="electronics" aria-labelledby="g-elec">
+      <h2 id="g-elec">Electronics</h2>
+      <ul class="rail">
+        <li class="item">
+          <svg class="art" viewBox="0 0 400 260" aria-hidden="true" focusable="false"><path d="M110 170v-34a90 90 0 0 1 180 0v34" fill="none" class="ks" stroke-width="16"/><rect class="k" x="84" y="136" width="56" height="100" rx="28"/><rect class="k" x="260" y="136" width="56" height="100" rx="28"/><rect class="s" x="128" y="148" width="20" height="76" rx="10"/><rect class="s" x="252" y="148" width="20" height="76" rx="10"/></svg>
+          <div class="item-text">
+            <h3>Sony <span class="nw">WH-1000XM5</span>, black</h3>
+            <p>Best noise canceling you can get. Around 30 hours of battery, folds into a case.</p>
+            <div class="links"><a class="btn" href="https://electronics.sony.com" target="_blank" rel="noopener noreferrer">electronics.sony.com</a></div>
+          </div>
         </li>
-
-        <li class="span-7">
-          <h3 class="name">Sony a9 III, black</h3>
-          <p class="desc">First full-frame global shutter. 120fps with no distortion, 4K 120 video. Model ILCE9M3B.</p>
-          <p class="links">
-            <a href="https://www.bestbuy.com" target="_blank" rel="noopener noreferrer">bestbuy.com</a>
-          </p>
+        <li class="item">
+          <svg class="art" viewBox="0 0 400 260" aria-hidden="true" focusable="false"><path class="k" d="M150 66l18-34h66l18 34z"/><rect class="k" x="62" y="62" width="276" height="158" rx="20"/><rect class="k" x="86" y="48" width="44" height="20" rx="6"/><rect class="s" x="62" y="92" width="46" height="100" rx="12"/><circle class="s" cx="212" cy="142" r="70"/><circle class="k" cx="212" cy="142" r="58"/><circle class="g" cx="212" cy="142" r="36"/><circle class="s" cx="198" cy="128" r="9"/><circle class="s" cx="308" cy="86" r="8"/></svg>
+          <div class="item-text">
+            <h3>Sony a9 III, black</h3>
+            <p>First full-frame global shutter. 120fps with no distortion, 4K 120 video. Model ILCE9M3B.</p>
+            <div class="links"><a class="btn" href="https://www.bestbuy.com" target="_blank" rel="noopener noreferrer">bestbuy.com</a></div>
+          </div>
         </li>
-
-        <li class="span-8">
-          <h3 class="name">Sony FE 400mm f/2.8 GM OSS</h3>
-          <p class="desc">Fast super telephoto prime. Around $12,000.</p>
-          <p class="links">
-            <a href="https://electronics.sony.com" target="_blank" rel="noopener noreferrer">electronics.sony.com</a>
-          </p>
+        <li class="item">
+          <svg class="art" viewBox="0 0 400 260" aria-hidden="true" focusable="false"><rect class="k" x="16" y="58" width="78" height="144" rx="10"/><path class="s" d="M94 66h96l44 24h84v80h-84l-44 24H94z"/><rect class="k" x="196" y="84" width="16" height="92"/><rect class="k" x="256" y="90" width="22" height="80"/><rect class="k" x="318" y="96" width="34" height="68" rx="4"/><rect class="g" x="352" y="104" width="20" height="52" rx="3"/><path class="k" d="M222 168h26v34h32v14h-90v-14h32z"/></svg>
+          <div class="item-text">
+            <h3>Sony FE 400mm f/2.8 GM OSS</h3>
+            <p>Fast super telephoto prime. Around $12,000.</p>
+            <div class="links"><a class="btn" href="https://electronics.sony.com" target="_blank" rel="noopener noreferrer">electronics.sony.com</a></div>
+          </div>
         </li>
-
-        <li class="span-4">
-          <h3 class="name">Anker charger</h3>
-          <p class="desc">Nano 45W 10,000mAh, or the MagGo Qi2 if it needs to snap onto the phone.</p>
-          <p class="links">
-            <a href="https://www.anker.com" target="_blank" rel="noopener noreferrer">anker.com</a>
-          </p>
+        <li class="item">
+          <svg class="art" viewBox="0 0 400 260" aria-hidden="true" focusable="false"><path d="M222 60c0-44 96-44 96 20v70c0 30 34 30 34 60" fill="none" class="ks" stroke-width="10"/><rect class="k" x="340" y="204" width="24" height="36" rx="6"/><rect class="k" x="96" y="46" width="166" height="198" rx="26"/><rect class="s" x="122" y="74" width="114" height="62" rx="12"/><path class="k" d="M184 82l-22 28h16l-6 20 24-30h-16z"/><circle class="s" cx="130" cy="214" r="6"/><circle class="s" cx="150" cy="214" r="6"/><circle class="s" cx="170" cy="214" r="6"/><circle class="g" cx="190" cy="214" r="6"/></svg>
+          <div class="item-text">
+            <h3>Anker charger</h3>
+            <p>Nano 45W 10,000mAh, or the MagGo Qi2 if it needs to snap onto the phone.</p>
+            <div class="links"><a class="btn" href="https://www.anker.com" target="_blank" rel="noopener noreferrer">anker.com</a></div>
+          </div>
         </li>
       </ul>
     </section>
 
-    <!-- ============ DETAILING ============ -->
-    <section class="group" aria-labelledby="g-detail">
-      <div class="group-head">
-        <h2 id="g-detail">Detailing</h2>
-        <span class="count">11 items</span>
-      </div>
-
-      <ul class="dense">
+    <section class="sheet detail" id="detailing" aria-labelledby="g-detail">
+      <h2 id="g-detail">Detailing</h2>
+      <div class="receipt">
+        <ul>
         <li>
-          <div>
-            <h3 class="name">Electric pressure washer</h3>
-            <p class="desc">Comes with 5 nozzle tips.</p>
-            <p class="links"><a href="https://www.amazon.com/s?k=electric+pressure+washer+5+nozzle+tips" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
-          </div>
-          <span class="price">$179.00</span>
+          <a class="row" href="https://www.amazon.com/s?k=electric+pressure+washer+5+nozzle+tips" target="_blank" rel="noopener noreferrer">
+            <span class="row-text"><span class="row-name">Electric pressure washer</span><span class="row-desc">Comes with 5 nozzle tips.</span></span>
+            <span class="price">$179.00</span>
+            <span class="sr">, opens amazon.com</span>
+          </a>
         </li>
-
         <li>
-          <div>
-            <h3 class="name">McKillans swivel gun</h3>
-            <p class="desc">Swivel connection so the hose stops kinking.</p>
-            <p class="links"><a href="https://www.amazon.com/s?k=McKillans+swivel+pressure+washer+gun" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
-          </div>
-          <span class="price">$59.88</span>
+          <a class="row" href="https://www.amazon.com/s?k=McKillans+swivel+pressure+washer+gun" target="_blank" rel="noopener noreferrer">
+            <span class="row-text"><span class="row-name">McKillans swivel gun</span><span class="row-desc">Swivel connection so the hose stops kinking.</span></span>
+            <span class="price">$59.88</span>
+            <span class="sr">, opens amazon.com</span>
+          </a>
         </li>
-
         <li>
-          <div>
-            <h3 class="name">McKillans 50ft hose</h3>
-            <p class="desc">Steel braided, rated to 3300 PSI.</p>
-            <p class="links"><a href="https://www.amazon.com/s?k=McKillans+50ft+steel+braided+pressure+washer+hose+3300+PSI" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
-          </div>
-          <span class="price">$89.97</span>
+          <a class="row" href="https://www.amazon.com/s?k=McKillans+50ft+steel+braided+pressure+washer+hose+3300+PSI" target="_blank" rel="noopener noreferrer">
+            <span class="row-text"><span class="row-name">McKillans 50ft hose</span><span class="row-desc">Steel braided, rated to 3300 PSI.</span></span>
+            <span class="price">$89.97</span>
+            <span class="sr">, opens amazon.com</span>
+          </a>
         </li>
-
         <li>
-          <div>
-            <h3 class="name">Coiled hose + quick connect</h3>
-            <p class="desc">Quick connect fittings.</p>
-            <p class="links"><a href="https://www.amazon.com/s?k=coiled+pressure+washer+hose+quick+connect" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
-          </div>
-          <span class="price">$18.99</span>
+          <a class="row" href="https://www.amazon.com/s?k=coiled+pressure+washer+hose+quick+connect" target="_blank" rel="noopener noreferrer">
+            <span class="row-text"><span class="row-name">Coiled hose + quick connect</span><span class="row-desc">Quick connect fittings.</span></span>
+            <span class="price">$18.99</span>
+            <span class="sr">, opens amazon.com</span>
+          </a>
         </li>
-
         <li>
-          <div>
-            <h3 class="name">Folding wagon</h3>
-            <p class="desc">230L, holds 330 lbs. Hauls everything out to the car at once.</p>
-            <p class="links"><a href="https://www.amazon.com/s?k=folding+wagon+230L+330+lbs" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
-          </div>
-          <span class="price">$79.99</span>
+          <a class="row" href="https://www.amazon.com/s?k=folding+wagon+230L+330+lbs" target="_blank" rel="noopener noreferrer">
+            <span class="row-text"><span class="row-name">Folding wagon</span><span class="row-desc">230L, holds 330 lbs. Hauls everything out to the car at once.</span></span>
+            <span class="price">$79.99</span>
+            <span class="sr">, opens amazon.com</span>
+          </a>
         </li>
-
         <li>
-          <div>
-            <h3 class="name">Microfiber drying towels</h3>
-            <p class="desc">2-pack.</p>
-            <p class="links"><a href="https://www.amazon.com/s?k=microfiber+drying+towel+2+pack+car" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
-          </div>
-          <span class="price">$32.95</span>
+          <a class="row" href="https://www.amazon.com/s?k=microfiber+drying+towel+2+pack+car" target="_blank" rel="noopener noreferrer">
+            <span class="row-text"><span class="row-name">Microfiber drying towels</span><span class="row-desc">2-pack.</span></span>
+            <span class="price">$32.95</span>
+            <span class="sr">, opens amazon.com</span>
+          </a>
         </li>
-
         <li>
-          <div>
-            <h3 class="name">Brush kit</h3>
-            <p class="desc">5 brushes, 2 pads, and a bag.</p>
-            <p class="links"><a href="https://www.amazon.com/s?k=car+detailing+brush+kit+5+brushes+2+pads+bag" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
-          </div>
-          <span class="price">$17.99</span>
+          <a class="row" href="https://www.amazon.com/s?k=car+detailing+brush+kit+5+brushes+2+pads+bag" target="_blank" rel="noopener noreferrer">
+            <span class="row-text"><span class="row-name">Brush kit</span><span class="row-desc">5 brushes, 2 pads, and a bag.</span></span>
+            <span class="price">$17.99</span>
+            <span class="sr">, opens amazon.com</span>
+          </a>
         </li>
-
         <li>
-          <div>
-            <h3 class="name">Adam's Graphene Tire Dressing</h3>
-            <p class="desc">Satin finish, doesn't sling.</p>
-            <p class="links"><a href="https://www.amazon.com/s?k=Adams+Graphene+Tire+Dressing" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
-          </div>
-          <span class="price">$16.99</span>
+          <a class="row" href="https://www.amazon.com/s?k=Adams+Graphene+Tire+Dressing" target="_blank" rel="noopener noreferrer">
+            <span class="row-text"><span class="row-name">Adam's Graphene Tire Dressing</span><span class="row-desc">Satin finish, doesn't sling.</span></span>
+            <span class="price">$16.99</span>
+            <span class="sr">, opens amazon.com</span>
+          </a>
         </li>
-
         <li>
-          <div>
-            <h3 class="name">P&amp;S Carpet Bomber</h3>
-            <p class="desc">Carpet and upholstery cleaner, 1 gallon.</p>
-            <p class="links"><a href="https://www.amazon.com/s?k=P%26S+Carpet+Bomber+gallon" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
-          </div>
-          <span class="price">$31.99</span>
+          <a class="row" href="https://www.amazon.com/s?k=P%26S+Carpet+Bomber+gallon" target="_blank" rel="noopener noreferrer">
+            <span class="row-text"><span class="row-name">P&amp;S Carpet Bomber</span><span class="row-desc">Carpet and upholstery cleaner, 1 gallon.</span></span>
+            <span class="price">$31.99</span>
+            <span class="sr">, opens amazon.com</span>
+          </a>
         </li>
-
         <li>
-          <div>
-            <h3 class="name">P&amp;S Bead Maker</h3>
-            <p class="desc">Paint protectant, 1 gallon.</p>
-            <p class="links"><a href="https://www.amazon.com/s?k=P%26S+Bead+Maker+paint+protectant+gallon" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
-          </div>
-          <span class="price tbd">Price TBD</span>
+          <a class="row" href="https://www.amazon.com/s?k=P%26S+Bead+Maker+paint+protectant+gallon" target="_blank" rel="noopener noreferrer">
+            <span class="row-text"><span class="row-name">P&amp;S Bead Maker</span><span class="row-desc">Paint protectant, 1 gallon.</span></span>
+            <span class="price tbd">Price TBD</span>
+            <span class="sr">, opens amazon.com</span>
+          </a>
         </li>
-
         <li>
-          <div>
-            <h3 class="name">Koch Chemie Green Star</h3>
-            <p class="desc">All-purpose cleaner, 1 liter.</p>
-            <p class="links"><a href="https://www.amazon.com/s?k=Koch+Chemie+Green+Star+1L" target="_blank" rel="noopener noreferrer">amazon.com</a></p>
-          </div>
-          <span class="price">$24.99</span>
+          <a class="row" href="https://www.amazon.com/s?k=Koch+Chemie+Green+Star+1L" target="_blank" rel="noopener noreferrer">
+            <span class="row-text"><span class="row-name">Koch Chemie Green Star</span><span class="row-desc">All-purpose cleaner, 1 liter.</span></span>
+            <span class="price">$24.99</span>
+            <span class="sr">, opens amazon.com</span>
+          </a>
         </li>
-
-      </ul>
-
-      <div class="subtotal">
-        <dl>
+        </ul>
+        <dl class="subtotal">
           <dt>Detailing subtotal</dt>
           <dd>$552.74</dd>
         </dl>
-        <p class="subtotal-note">Ten of eleven items. Bead Maker is not counted &mdash; price still TBD.</p>
+        <p class="note">Ten of eleven items. Bead Maker is not counted &mdash; price still TBD.</p>
       </div>
     </section>
-
   </main>
 
-  <footer>
-    <p class="tally">19 items.</p>
-    <p>Nothing here is ahead of anything else.</p>
+  <footer class="sheet">
+    <div>
+      <p>19 items.</p>
+      <p>Nothing here is ahead of anything else.</p>
+    </div>
+    <a class="btn" href="#top">Back to top</a>
   </footer>
 
-</div>
 </body>
 </html>
