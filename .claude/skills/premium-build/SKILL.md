@@ -1,6 +1,6 @@
 ---
 name: premium-build
-description: Applies the owner's design, animation, UX and security standard when building, redesigning or reviewing a website or app. Use for any new page, screen, component, landing page, redesign, animation, color palette choice, pre-ship check, login flow, file upload or payment work.
+description: Applies the owner's design, animation, UX and security standard when building, redesigning or reviewing a website or app. Use for any new page, screen, component, landing page, redesign, animation, color palette choice, pre-ship check, login flow, file upload, payment work or App Store listing (screenshots, app previews, in-app events).
 ---
 
 # Premium build
@@ -17,6 +17,7 @@ Copy this checklist and work through it:
 - [ ] 3. Screenshot at phone and desktop width, look at it, fix, repeat
 - [ ] 4. Pass reference/ship-gate.md (0-3 AI tells allowed)
 - [ ] 5. Pass the parts of reference/security.md that apply
+- [ ] 6. App Store release only: follow reference/app-store.md
 ```
 
 ## 1. Fingerprint
